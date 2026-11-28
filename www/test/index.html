@@ -1112,7 +1112,7 @@ html.app-open body>*:not(#app):not(#chat) *,html.app-open body>*:not(#app):not(#
     <nav class="links" aria-label="Footer"><a href="#how">How it works</a><a href="#diets">Diets</a><a href="#plans">Plans</a><a href="#early">Early access</a><a href="#faq">FAQ</a></nav>
     <a class="foot-ig" href="https://www.instagram.com/dieto_by_blackspace/" data-href="instagramUrl" target="_blank" rel="noopener"><svg class="i"><use href="#i-instagram"/></svg>@dieto_by_blackspace</a>
     <span>© <span id="yr"></span> dietO Diet Delivery</span>
-    <span><a href="/legal/terms.html" data-href="termsUrl">Terms</a> · <a href="/legal/privacy.html" data-href="privacyUrl">Privacy</a> · <a href="/legal/refunds.html">Refunds</a> · <a href="/legal/contact.html">Contact</a></span>
+    <span><a href="/legal/terms.html" data-href="termsUrl">Terms</a> · <a href="/legal/privacy.html" data-href="privacyUrl">Privacy</a> · <a href="/legal/refunds.html">Refunds</a> · <a href="/legal/sources.html">Sources</a> · <a href="/legal/contact.html">Contact</a></span>
   </div>
 </footer>
 
@@ -2180,7 +2180,7 @@ var DIETO = (function () {
       if (R.weeks) wrap.appendChild(h('div', { class: 'card', html: '<h3>' + ic('chart-line') + 'Your projected timeline</h3>' + chartSVG(R) + '<p style="margin:6px 0 0;font-weight:700">' + esc(E.timelineText(R)) + '</p>' + (R.targetNote ? '<div class="note warn">' + esc(R.targetNote) + '</div>' : '') + '<p class="fine" style="margin:6px 0 0">A projection at a safe pace (about ' + (Math.round(R.rate * 100) / 100) + ' kg/week). Real progress varies week to week.</p>' }));
       // BMI
       var br = E.bmiRead(R.bmi), pos = Math.max(2, Math.min(98, (R.bmi - 15) / (40 - 15) * 100));
-      wrap.appendChild(h('div', { class: 'card', html: '<h3>' + ic('compass') + 'Your BMI</h3><div class="bmi"><div class="v">' + R.bmi + '</div><div style="flex:1"><b>' + esc(br.label) + '</b><div class="bscale"><i style="left:' + pos + '%"></i></div></div></div><p style="margin:6px 0 0;color:var(--ink2);font-size:14.5px">' + esc(br.text) + '</p>' }));
+      wrap.appendChild(h('div', { class: 'card', html: '<h3>' + ic('compass') + 'Your BMI</h3><div class="bmi"><div class="v">' + R.bmi + '</div><div style="flex:1"><b>' + esc(br.label) + '</b><div class="bscale"><i style="left:' + pos + '%"></i></div></div></div><p style="margin:6px 0 0;color:var(--ink2);font-size:14.5px">' + esc(br.text) + '</p>' + '<p style="margin:8px 0 0;font-size:12.5px"><a href="/legal/sources.html" style="color:var(--g700);font-weight:700">BMI ranges: World Health Organization · all sources</a></p>' }));
     }
 
     if (A.conditions.length || A.medication === 'yes' || A.pregnant === 'yes' || A.condOther)
@@ -2192,7 +2192,7 @@ var DIETO = (function () {
     var p = planById(TIER);
     var priceTxt = !PRICES ? '<small style="font-size:15px;color:var(--ink2)">Pricing announced at launch</small>' : p.price ? inr(p.price) + ' <small>/' + esc(p.per) + '</small>' : '<small style="font-size:16px;color:var(--ink)">Custom pricing</small>';
     wrap.appendChild(h('div', { class: 'card tier', html: '<div class="eyebrow">' + (LIVE ? 'Recommended for you' : 'Your plan when we launch') + '</div><h3 style="font-size:20px;margin:4px 0 0">' + esc(p.name) + ' plan</h3><div class="tp">' + priceTxt + '</div><p style="margin:4px 0 8px;font-size:14px;color:var(--ink2)">' + esc(tierReason()) + '</p><ul style="margin:0;padding-left:18px;font-size:14px;color:var(--ink2)">' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' }));
-    wrap.appendChild(h('p', { class: 'disc', text: C.disclaimer }));
+    wrap.appendChild(h('p', { class: 'disc', html: esc(C.disclaimer) + ' <a href="/legal/sources.html" style="color:var(--g700);font-weight:700">Sources for these recommendations</a>' }));
     abody.appendChild(wrap);
 
     // sticky CTA

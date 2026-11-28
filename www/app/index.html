@@ -143,7 +143,7 @@ nav a svg.i{width:23px;height:23px}nav a.on{color:var(--g700)}nav a.on svg.i{bac
 .adh{display:flex;gap:14px;align-items:center}.adhp{width:74px;height:74px;border-radius:22px;background:var(--g900);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.adhp b{font-size:22px;color:var(--lime)}.adhp span{font-size:11px;color:#CFE3D7}
 .nitem{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.nitem:first-child{border-top:0}.nitem b{display:block;font-size:14.5px}.nitem.new b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g700);margin-left:6px;vertical-align:middle}
 .ni{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--g700);display:grid;place-items:center;flex:none}.ni svg.i{width:19px;height:19px}
-.disc{font-size:11.5px;color:var(--mute);margin:16px 4px 0;line-height:1.5}
+.disc{font-size:11.5px;color:var(--mute);margin:16px 4px 0;line-height:1.5}.disc a{color:var(--g700);font-weight:700}.srclink{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:13px;font-weight:700;color:var(--g700);text-decoration:none}.srclink svg{width:15px;height:15px}.sumcard .srclink{color:#C8F169}
 .ef{margin-top:12px}.ef label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px}.ef small{display:block;color:var(--mute);font-size:12px;margin-top:5px}.ef .inp{width:100%}
 .egrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.echips{display:flex;flex-wrap:wrap;gap:8px}
 .echips button{border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;background:#fff;color:var(--ink2);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer}
@@ -798,6 +798,7 @@ window.DIETO_RECIPES = [
       '<div class="c"><b>' + (R.hideNums ? eaten.length + '/' + planned : et.k.toLocaleString('en-IN')) + '</b><span>' + (R.hideNums ? 'meals' : 'of ' + R.kcal.toLocaleString('en-IN') + ' kcal') + '</span></div></div>' +
       '<div class="bars">' + (R.hideNums ? '' : '<div class="bar"><div class="l"><span>Protein</span><span>' + et.p + ' / ' + R.p + 'g</span></div><div class="t"><i style="width:' + Math.min(100, et.p / R.p * 100) + '%"></i></div></div>') +
       '<div class="bar"><div class="l"><span>Meals eaten</span><span>' + eaten.length + ' / ' + planned + '</span></div><div class="t"><i style="width:' + (eaten.length / Math.max(1, planned) * 100) + '%;background:#8cc63f"></i></div></div></div>' })]);
+    sum.appendChild(h('a', { class: 'srclink', href: DietoAuth.href('/legal/sources.html'), html: ic('book-open') + 'How we set these targets · Sources' }));
     m.appendChild(sum);
     var mc = h('div', { class: 'card' }, [h('h3', { html: ic('utensils') + 'Today’s meals' })]);
     var list = h('div'); day.forEach(function (x, i) { list.appendChild(mealRow(x, di, i, true, dstr)); }); mc.appendChild(list);
@@ -822,7 +823,7 @@ window.DIETO_RECIPES = [
     m.appendChild(h('div', { class: 'card' }, [h('div', { class: 'streak', html: '<div class="f">' + ic('flame') + '</div><div><b>' + s + '-day streak</b><div class="sub">' + (s ? 'Days in a row with every meal ticked. Keep it going!' : 'Tick all of today’s meals to start your streak.') + '</div></div>' })]));
     m.appendChild(h('a', { class: 'card promo', href: DietoAuth.href('/consult/'), html: '<span class="pi">' + ic('message-circle') + '</span><span style="flex:1"><b style="display:block;font-size:16px">Talk to a dietician</b><span style="font-size:13px;font-weight:600">First 5 minutes free · real, verified dieticians</span></span>' + ic('chevron-right') }));
     mealPhotoCard(m);
-    m.appendChild(h('p', { class: 'disc', text: 'General nutrition guidance, not medical advice. Follow your doctor’s advice if you have a medical condition.' }));
+    m.appendChild(h('p', { class: 'disc', html: 'General nutrition guidance, not medical advice. Follow your doctor’s advice if you have a medical condition. <a href="' + DietoAuth.href('/legal/sources.html') + '">Sources for these recommendations</a>' }));
     root.appendChild(m);
   }
 
@@ -872,6 +873,7 @@ window.DIETO_RECIPES = [
       dl.disabled = false;
     };
     m.appendChild(pc);
+    m.appendChild(h('p', { class: 'disc', html: 'General nutrition guidance, not medical advice. <a href="' + DietoAuth.href('/legal/sources.html') + '">Sources for these recommendations</a>' }));
     root.appendChild(m);
   }
 
@@ -938,6 +940,7 @@ window.DIETO_RECIPES = [
       });
       hc.appendChild(hist); m.appendChild(hc);
     }
+    m.appendChild(h('p', { class: 'disc', html: 'General nutrition guidance, not medical advice. <a href="' + DietoAuth.href('/legal/sources.html') + '">Sources for these recommendations</a>' }));
     root.appendChild(m);
   }
 
@@ -1051,7 +1054,7 @@ window.DIETO_RECIPES = [
         h('div', { class: 'rt' }, [h('b', { text: r.name }), h('small', { text: r.kcal + ' kcal · ' + r.p + ' g protein · ' + r.mins + ' min' })])]));
     });
     m.appendChild(g);
-    m.appendChild(h('p', { class: 'disc', text: 'Calories and protein are approximate, per serving.' }));
+    m.appendChild(h('p', { class: 'disc', html: 'Calories and protein are approximate, per serving. <a href="' + DietoAuth.href('/legal/sources.html') + '">Sources</a>' }));
     root.appendChild(m);
   }
   function viewRecipe(id) {
@@ -1272,6 +1275,7 @@ window.DIETO_RECIPES = [
     list.appendChild(h('a', { href: DietoAuth.href('/consult/'), html: ic('message-circle') + 'Chat with a dietician' }));
     if (au) {
       list.appendChild(h('a', { href: DietoAuth.href('/consult/#account'), html: ic('user') + 'Account, invoices and privacy' }));
+      list.appendChild(h('a', { href: DietoAuth.href('/legal/sources.html'), html: ic('book-open') + 'Health information sources' }));
       list.appendChild(h('a', { href: DietoAuth.href('/legal/privacy.html'), html: ic('book-open') + 'Privacy, terms and refunds' }));
       list.appendChild(h('a', { href: DietoAuth.href('/consult/#refer'), html: ic('gift') + 'Invite friends, get free minutes' }));
       list.appendChild(h('a', { href: DietoAuth.href('/consult/#lang'), html: ic('languages') + 'Language' }));
