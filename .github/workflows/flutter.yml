@@ -32,8 +32,10 @@ jobs:
           rm -rf test
           flutter pub get
           flutter build web --release --no-web-resources-cdn
-      - uses: actions/upload-artifact@v4
-        with: { name: dieto-flutter-web, path: flutter_app/build/web }
+      - name: Keep the web copy on the 'flutter-web' branch
+        run: |
+          cd flutter_app/build/web && git init -q -b flutter-web && git add . && git -c user.name="github-actions" -c user.email="actions@github.com" commit -q -m "web ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" flutter-web
 
   android:
     if: github.event.inputs.platform != 'ios' && github.event.inputs.platform != 'web'
