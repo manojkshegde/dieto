@@ -18,8 +18,25 @@ env:
   VERSION: ${{ github.event.inputs.version || '1.1.0' }}
   BUILD: ${{ github.run_number }}
 jobs:
+  web:
+    # a browser copy of the app, used only to check how the screens look
+    if: github.event.inputs.platform == 'web'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - working-directory: flutter_app
+        run: |
+          flutter create --org health.dieto --project-name dieto --platforms web --no-pub .
+          rm -rf test
+          flutter pub get
+          flutter build web --release --no-web-resources-cdn
+      - uses: actions/upload-artifact@v4
+        with: { name: dieto-flutter-web, path: flutter_app/build/web }
+
   android:
-    if: github.event.inputs.platform != 'ios'
+    if: github.event.inputs.platform != 'ios' && github.event.inputs.platform != 'web'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
