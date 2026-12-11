@@ -16,7 +16,6 @@ dependencies:
   firebase_core: any
   firebase_messaging: any
   image_picker: any
-  google_fonts: any
   share_plus: any
   path_provider: any
 
@@ -32,3 +31,16 @@ flutter:
     - assets/recipes.json
     - assets/logo.png
     - assets/logo-light.png
+  fonts:
+    - family: Jakarta
+      fonts:
+        - asset: assets/fonts/Jakarta-400.ttf
+          weight: 400
+        - asset: assets/fonts/Jakarta-500.ttf
+          weight: 500
+        - asset: assets/fonts/Jakarta-600.ttf
+          weight: 600
+        - asset: assets/fonts/Jakarta-700.ttf
+          weight: 700
+        - asset: assets/fonts/Jakarta-800.ttf
+          weight: 800

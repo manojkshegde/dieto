@@ -1,6 +1,5 @@
 // dietO look: colours, type, and the small building blocks every screen uses.
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class C {
   static const g900 = Color(0xFF0B3B26), g800 = Color(0xFF0F4A30), g700 = Color(0xFF146C43), g600 = Color(0xFF1C8452);
@@ -9,21 +8,20 @@ class C {
 }
 
 ThemeData dietoTheme() {
-  final base = ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: C.g700, primary: C.g700, surface: Colors.white), scaffoldBackgroundColor: C.bg);
-  final tt = GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(bodyColor: C.ink, displayColor: C.ink);
+  final base = ThemeData(useMaterial3: true, fontFamily: 'Jakarta', colorScheme: ColorScheme.fromSeed(seedColor: C.g700, primary: C.g700, surface: Colors.white), scaffoldBackgroundColor: C.bg);
   return base.copyWith(
-    textTheme: tt,
+    textTheme: base.textTheme.apply(bodyColor: C.ink, displayColor: C.ink),
     appBarTheme: const AppBarTheme(backgroundColor: C.g900, foregroundColor: Colors.white, elevation: 0),
     filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(backgroundColor: C.g700, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)), textStyle: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w800, fontSize: 15.5))),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)), textStyle: const TextStyle(fontFamily: 'Jakarta', fontWeight: FontWeight.w800, fontSize: 15.5))),
     outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(foregroundColor: C.g700, minimumSize: const Size.fromHeight(48), side: const BorderSide(color: C.line, width: 1.5),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)), textStyle: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w700, fontSize: 15))),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)), textStyle: const TextStyle(fontFamily: 'Jakarta', fontWeight: FontWeight.w700, fontSize: 15))),
     inputDecorationTheme: InputDecorationTheme(filled: true, fillColor: Colors.white, contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.line, width: 1.5)),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.line, width: 1.5)),
         focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: C.g700, width: 1.8))),
     navigationBarTheme: NavigationBarThemeData(backgroundColor: Colors.white, indicatorColor: C.mint, elevation: 3,
-        labelTextStyle: WidgetStatePropertyAll(GoogleFonts.plusJakartaSans(fontSize: 12, fontWeight: FontWeight.w700))),
+        labelTextStyle: WidgetStatePropertyAll(const TextStyle(fontFamily: 'Jakarta', fontSize: 12, fontWeight: FontWeight.w700))),
     snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating, backgroundColor: C.g900),
   );
 }
@@ -122,7 +120,7 @@ class Disclaimer extends StatelessWidget {
 Future<T?> sheet<T>(BuildContext context, List<Widget> Function(BuildContext) build) => showModalBottomSheet<T>(
       context: context, isScrollControlled: true, backgroundColor: Colors.white, showDragHandle: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (c) => SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(20, 0, 20, 16), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: build(c))))),
+      builder: (c) => SafeArea(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(20, 0, 20, 16), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: build(c)))),
     );
 
 String inr(num n) {
