@@ -1,0 +1,34 @@
+name: dieto
+description: dietO - Indian diet plans and real dieticians.
+publish_to: 'none'
+version: 1.1.0+100
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: any
+  shared_preferences: any
+  webview_flutter: any
+  url_launcher: any
+  firebase_core: any
+  firebase_messaging: any
+  image_picker: any
+  google_fonts: any
+  share_plus: any
+  path_provider: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/menu.json
+    - assets/recipes.json
+    - assets/logo.png
+    - assets/logo-light.png
